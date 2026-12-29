@@ -244,6 +244,49 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .notice-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .notice-actions .btn{width:100%}
 
+/* ---------- 맞춤 선택기 (종교 × 인지등급) ---------- */
+.selector{background:linear-gradient(180deg,#F8F2E3 0%,#FBF6EC 100%);border-top:1px solid #E4D7BC;border-bottom:1px solid #E4D7BC}
+.picker{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.picker-controls{display:flex;flex-direction:column;gap:20px;min-width:0}
+.chip-set{border:0;margin:0;padding:0;min-width:0}
+.chip-set legend{display:flex;align-items:center;gap:9px;margin-bottom:10px;padding:0;font-family:var(--serif);font-size:1.22rem;font-weight:700;line-height:1.4;color:var(--pine)}
+.step-no{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:var(--terra);color:#fff;font-family:var(--sans);font-size:.92rem;font-weight:700;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:56px;padding:9px 17px;border:2px solid var(--line-strong);border-radius:18px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.08rem;font-weight:700;line-height:1.3;text-align:left;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
+.chip:hover{border-color:var(--pine);background:var(--pine-soft)}
+.chip:active{transform:translateY(1px)}
+.chip-sub{font-size:.86rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--cream);box-shadow:0 12px 22px -16px rgba(31,77,59,.75)}
+.chip[aria-pressed="true"] .chip-sub{color:#D6E4DC}
+.chip:focus-visible{outline:3px solid var(--gold-dark);outline-offset:2px}
+
+.result-card{display:block;padding:18px 16px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 24px 46px -32px rgba(29,36,32,.4);min-width:0}
+.result-cover{width:130px;margin-bottom:14px;border:1px solid rgba(31,77,59,.14);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 12px 26px -17px rgba(29,36,32,.42),0 2px 5px rgba(29,36,32,.10)}
+.result-cover img{width:100%;height:auto;aspect-ratio:600/848;object-fit:cover}
+.result-body{min-width:0}
+.result-badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.9rem;font-weight:700;line-height:1.5;letter-spacing:0}
+.badge-religion{background:var(--pine-soft);color:var(--pine)}
+.badge-level{background:var(--terra-soft);color:var(--terra-strong)}
+.result-title{margin-top:9px;font-size:clamp(1.28rem,4.6vw,1.6rem);line-height:1.36;color:var(--ink)}
+.result-facts{margin-top:12px;border-top:1.5px solid var(--pine)}
+.result-facts li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.97rem;line-height:1.55}
+.fact-k{font-weight:700;color:var(--muted)}
+.fact-v{color:var(--ink)}
+.result-sample-note{margin-top:10px;font-size:.93rem;line-height:1.55;color:var(--muted)}
+.result-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.result-actions .btn{width:100%}
+.result-honest{margin-top:12px;padding:10px 13px;border:1px solid #E2D3AE;border-radius:12px;background:var(--gold-soft);font-size:.9rem;line-height:1.6;color:var(--ink)}
+.result-honest strong{color:var(--pine)}
+
+@media (min-width:600px){
+  .picker{gap:26px}
+  .result-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:start;padding:22px}
+  .result-cover{width:auto;margin-bottom:0}
+  .result-actions{flex-direction:row;flex-wrap:wrap}
+  .result-actions .btn{width:auto}
+}
+
 /* ---------- Compare + domains ---------- */
 .compare-wrap{margin-bottom:46px;border-top:1.5px solid var(--pine)}
 .compare{width:100%;border-collapse:collapse;font-size:1rem}
@@ -439,6 +482,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .b2c-cards{gap:18px}
   .b2c-card{padding:20px}
 
+  .selector{padding:94px 0}
+  .picker{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:34px;align-items:start}
+  .picker-controls{gap:24px;padding-top:4px}
+  .result-card{grid-template-columns:minmax(0,210px) minmax(0,1fr);padding:24px}
+
   .trial{padding:92px 0}
   .trial-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px;align-items:start}
   .trial-form{padding:30px 28px}
@@ -474,6 +522,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
       <ul>
         <li><a href="#features">특징</a></li>
         <li><a href="#preview">미리보기</a></li>
+        <li><a href="#selector">맞춤 선택</a></li>
         <li><a href="#pricing">요금제</a></li>
         <li><a href="#trial">무료 체험</a></li>
       </ul>
@@ -611,6 +660,60 @@ html.lb-open,html.lb-open body{overflow:hidden}
       <div class="gallery-cta">
         <a class="btn btn-pine" href="assets/haesal-2027-01-sample.pdf" download="해살한장_2027년1월호_무료샘플_5쪽.pdf">5쪽 무료 샘플 PDF 받기</a>
         <span class="gallery-note">정식 월간호는 28쪽 · 정답지 3쪽·진행 가이드·관찰 체크리스트 포함</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-2. 맞춤 학습지 선택기 (종교 × 인지등급) -->
+  <section class="section selector" id="selector" aria-labelledby="selector-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">종교 × 인지등급 맞춤 선택</p>
+        <h2 id="selector-title">어르신께 맞는 한 장을,<br>직접 골라 보세요.</h2>
+        <p class="section-lead">종교와 인지등급을 고르시면 그 조합에 맞는 무료 맛보기 PDF를 바로 내려받으실 수 있고, 아래 체험 신청서에 희망 종교·인지등급이 자동으로 채워집니다. 정규 구독에서는 요청하신 <strong>종교 × 인지등급 조합 그대로</strong> 매월 맞춤 제작·발송합니다.</p>
+      </header>
+
+      <div class="picker">
+        <div class="picker-controls">
+          <fieldset class="chip-set">
+            <legend><span class="step-no" aria-hidden="true">1</span>종교 선택</legend>
+            <div class="chips" id="chips-religion" role="group" aria-label="종교 선택">
+              <button class="chip" type="button" data-value="일반" aria-pressed="true">일반(무종교)</button>
+              <button class="chip" type="button" data-value="기독교" aria-pressed="false">기독교</button>
+              <button class="chip" type="button" data-value="불교" aria-pressed="false">불교</button>
+              <button class="chip" type="button" data-value="천주교" aria-pressed="false">천주교</button>
+            </div>
+          </fieldset>
+          <fieldset class="chip-set">
+            <legend><span class="step-no" aria-hidden="true">2</span>인지등급 선택</legend>
+            <div class="chips" id="chips-level" role="group" aria-label="인지등급 선택">
+              <button class="chip" type="button" data-value="경증" aria-pressed="false">경증<span class="chip-sub">인지지원~5등급</span></button>
+              <button class="chip" type="button" data-value="중등도" aria-pressed="true">중등도<span class="chip-sub">3~4등급</span></button>
+              <button class="chip" type="button" data-value="중증" aria-pressed="false">중증<span class="chip-sub">1~2등급·치매전담</span></button>
+            </div>
+          </fieldset>
+        </div>
+
+        <article class="result-card" id="result-card" aria-labelledby="result-title">
+          <div class="result-cover">
+            <img id="result-cover" src="assets/img/page-01-cover.jpg" width="600" height="848" alt="일반 · 중등도 맛보기 표지">
+          </div>
+          <div class="result-body" aria-live="polite">
+            <p class="result-badges"><span class="badge badge-religion" id="result-religion">일반(무종교)</span><span class="badge badge-level" id="result-level">중등도 · 3~4등급</span></p>
+            <h3 class="result-title" id="result-title">일반 · 중등도 — 「새해·겨울 기억 산책」</h3>
+            <ul class="result-facts">
+              <li><span class="fact-k">난이도</span><span class="fact-v" id="fact-level">중등도(3~4등급) — 2027년 1월호 정규 구성에서 고른 대표 5쪽</span></li>
+              <li><span class="fact-k">글자 크기</span><span class="fact-v" id="fact-size">본문 14~16pt · 제목 25pt · 실제 1월호와 같은 판형</span></li>
+              <li><span class="fact-k">구성 활동</span><span class="fact-v" id="fact-acts">지남력(날짜·날씨·기분) · 속담 완성 · 기억·회상 · 시장 계산 · 9×9 낱말 찾기 · 따라 긋기</span></li>
+            </ul>
+            <p class="result-sample-note" id="result-sample-note">무료 맛보기 5쪽 · 회원가입 없음 · 바로 다운로드</p>
+            <div class="result-actions">
+              <a class="btn btn-pine" id="result-download" href="assets/haesal-2027-01-sample.pdf" download="해살한장_2027년1월호_무료샘플_5쪽.pdf">무료 샘플 PDF 받기 (5쪽)</a>
+              <button class="btn btn-outline" id="result-apply" type="button">이 조합으로 무료 체험 신청</button>
+            </div>
+            <p class="result-honest">지금 내려받으실 수 있는 샘플은 대표 맛보기 6종(일반 3종 + 종교 3종)입니다. 4가지 종교 × 3가지 등급의 12종을 모두 따로 만들지는 않았고, 정규 구독 시 요청하신 <strong>종교 × 인지등급 조합 그대로</strong> 매월 맞춤 제작·발송합니다.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -844,6 +947,26 @@ html.lb-open,html.lb-open body{overflow:hidden}
           </select>
         </div>
         <div class="field">
+          <label for="religion">희망 종교 구성</label>
+          <select id="religion" name="religion">
+            <option value="일반(무종교)" selected>일반(무종교)</option>
+            <option value="기독교">기독교</option>
+            <option value="불교">불교</option>
+            <option value="천주교">천주교</option>
+            <option value="두 가지 이상 · 상담">두 가지 이상 · 상담</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="level">희망 인지등급 구성</label>
+          <select id="level" name="level">
+            <option value="등급 구분 없음 · 전체 함께" selected>등급 구분 없음 · 전체 함께</option>
+            <option value="경증 (인지지원~5등급)">경증 (인지지원~5등급)</option>
+            <option value="중등도 (3~4등급)">중등도 (3~4등급)</option>
+            <option value="중증 (1~2등급·치매전담)">중증 (1~2등급·치매전담)</option>
+            <option value="두 등급 이상 · 상담">두 등급 이상 · 상담</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="plan">관심 플랜</label>
           <select id="plan" name="plan">
             <option value="라이트 · 월 15,000원">라이트 · 월 15,000원</option>
@@ -922,6 +1045,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <ul>
           <li><a href="#features">특징</a></li>
           <li><a href="#preview">미리보기</a></li>
+          <li><a href="#selector">맞춤 선택</a></li>
           <li><a href="#inside">구성</a></li>
           <li><a href="#pricing">요금제</a></li>
           <li><a href="#trial">무료 체험</a></li>
@@ -1122,6 +1246,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
     { id: 'contact-name', key: 'haesal_inquiry_name' },
     { id: 'contact', key: 'haesal_inquiry_contact' },
     { id: 'size', key: 'haesal_inquiry_size' },
+    { id: 'religion', key: 'haesal_inquiry_religion' },
+    { id: 'level', key: 'haesal_inquiry_level' },
     { id: 'plan', key: 'haesal_inquiry_plan' }
   ];
   var SUBMITTED_KEY = 'haesal_inquiry_submitted';
@@ -1146,6 +1272,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
       '담당자명: ' + fieldValue('contact-name'),
       '연락처: ' + fieldValue('contact'),
       '이용 어르신 인원: ' + fieldValue('size'),
+      '희망 종교 구성: ' + fieldValue('religion'),
+      '희망 인지등급 구성: ' + fieldValue('level'),
       '관심 플랜: ' + fieldValue('plan')
     ].join('\n');
   }
@@ -1220,19 +1348,19 @@ html.lb-open,html.lb-open body{overflow:hidden}
   var pnTrial = document.getElementById('pn-trial');
   var pnClose = document.getElementById('pn-close');
   var pnBackdrop = document.getElementById('pn-backdrop');
-  var pdfState = null; // null=확인 전, true=받을 수 있음, false=없음
-  var pdfCheck = null;
-  function checkPdf() {
-    if (location.protocol === 'file:') { pdfState = true; return Promise.resolve(true); }
-    if (!pdfCheck) {
-      var url = pdfLinks.length ? pdfLinks[0].getAttribute('href') : 'assets/haesal-2027-01-sample.pdf';
-      pdfCheck = fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+  var pdfState = {}; // url -> true=받을 수 있음, false=없음, (없음)=확인 전
+  var pdfChecks = {};
+  function checkPdf(url) {
+    if (location.protocol === 'file:') return Promise.resolve(true);
+    if (!url) url = pdfLinks.length ? pdfLinks[0].getAttribute('href') : 'assets/haesal-2027-01-sample.pdf';
+    if (!pdfChecks[url]) {
+      pdfChecks[url] = fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
         var ct = (res.headers && res.headers.get('content-type')) || '';
-        pdfState = !!(res.ok && /pdf/i.test(ct));
-        return pdfState;
-      }).catch(function () { pdfState = false; return false; });
+        pdfState[url] = !!(res.ok && /pdf/i.test(ct));
+        return pdfState[url];
+      }).catch(function () { pdfState[url] = false; return false; });
     }
-    return pdfCheck;
+    return pdfChecks[url];
   }
   function openPdfNotice() {
     if (!pdfNotice) return;
@@ -1255,14 +1383,15 @@ html.lb-open,html.lb-open body{overflow:hidden}
   }
   pdfLinks.forEach(function (a) {
     a.addEventListener('click', function (e) {
-      if (pdfState === null) checkPdf();
-      if (pdfState === true) return; // 기본 다운로드
+      var url = a.getAttribute('href');
+      if (pdfState[url] === undefined) checkPdf(url);
+      if (pdfState[url] === true) return; // 기본 다운로드
       e.preventDefault();
-      if (pdfState === false) { openPdfNotice(); return; }
-      checkPdf().then(function (ok) { if (ok) triggerDownload(a); else openPdfNotice(); });
+      if (pdfState[url] === false) { openPdfNotice(); return; }
+      checkPdf(url).then(function (ok) { if (ok) triggerDownload(a); else openPdfNotice(); });
     });
   });
-  if (pdfLinks.length) checkPdf();
+  if (pdfLinks.length) checkPdf(pdfLinks[0].getAttribute('href'));
   if (pnClose) pnClose.addEventListener('click', closePdfNotice);
   if (pnBackdrop) pnBackdrop.addEventListener('click', closePdfNotice);
   if (pdfNotice) {
@@ -1293,6 +1422,174 @@ html.lb-open,html.lb-open body{overflow:hidden}
       if (trial) trial.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     });
   });
+
+  /* ---------- 맞춤 학습지 선택기 (종교 × 인지등급) ---------- */
+  var RELIGIONS = {
+    '일반': { label: '일반(무종교)' },
+    '기독교': { label: '기독교', slogan: '오늘도, 은혜로운 한 장',
+      pdf: 'assets/samples/sample-christian.pdf', cover: 'assets/img/variants/christian-cover.jpg', pages: 4,
+      acts: '감사 일기 · 짧은 말씀 따라 쓰기 · 찬송가 제목 짝짓기 · 8×8 낱말 찾기' },
+    '불교': { label: '불교', slogan: '오늘도, 평온한 한 장',
+      pdf: 'assets/samples/sample-buddhist.pdf', cover: 'assets/img/variants/buddhist-cover.jpg', pages: 4,
+      acts: '마음 쉼 글귀 따라 쓰기 · 사찰 풍경 회상 · 낱말과 뜻 잇기 · 연꽃 색칠 · 봉오리 점 잇기' },
+    '천주교': { label: '천주교', slogan: '오늘도, 평화로운 한 장',
+      pdf: 'assets/samples/sample-catholic.pdf', cover: 'assets/img/variants/catholic-cover.jpg', pages: 4,
+      acts: '사랑·평화 묵상 문장 따라 쓰기 · 오늘의 미소 한 줄 · 기념일 낱말 잇기 · 나눔 세 가지 · 미소·감사 한 줄' }
+  };
+  var LEVELS = {
+    '경증': { badge: '경증 · 인지지원~5등급', form: '경증 (인지지원~5등급)' },
+    '중등도': { badge: '중등도 · 3~4등급', form: '중등도 (3~4등급)' },
+    '중증': { badge: '중증 · 1~2등급·치매전담', form: '중증 (1~2등급·치매전담)' }
+  };
+  var GENERAL = {
+    '경증': { title: '일반 · 경증 — 오늘도, 지혜로운 한 장',
+      pdf: 'assets/samples/sample-level-mild.pdf', cover: 'assets/img/variants/mild-cover.jpg', pages: 4,
+      level: '경증(인지지원~5등급) — 어휘 연상과 순서 맞추기로 머리를 깨우는 난이도',
+      size: '본문 14~18pt · 큰 제목 25pt · 넉넉한 쓰기 칸',
+      acts: '생활 어휘 연상 퀴즈 · 속담 완성 · 문장 순서 맞추기 · 기억력 표 · 두 자리 혼합 계산' },
+    '중등도': { title: '일반 · 중등도 — 「새해·겨울 기억 산책」',
+      pdf: 'assets/haesal-2027-01-sample.pdf', cover: 'assets/img/page-01-cover.jpg', pages: 5,
+      level: '중등도(3~4등급) — 2027년 1월호 정규 구성에서 고른 대표 5쪽',
+      size: '본문 14~16pt · 제목 25pt · 실제 1월호와 같은 판형',
+      acts: '지남력(날짜·날씨·기분) · 속담 완성 · 기억·회상 · 시장 계산 · 9×9 낱말 찾기 · 따라 긋기' },
+    '중증': { title: '일반 · 중증 — 오늘도, 천천히 한 장',
+      pdf: 'assets/samples/sample-level-severe.pdf', cover: 'assets/img/variants/severe-cover.jpg', pages: 4,
+      level: '중증(1~2등급·치매전담) — 세기·짝짓기·따라긋기 중심의 아주 쉬운 난이도',
+      size: '초대형 글씨 본문 17~18pt · 숫자 23pt · 굵은 점선과 큰 그림',
+      acts: '1~5 수 세기 · 큰 그림 짝짓기 · 굵은 점선 따라긋기 · 큰 도형 색칠 · 오늘의 기분·날씨 표시' }
+  };
+  var pickerState = { religion: '일반', level: '중등도' };
+
+  function comboData() {
+    var r = pickerState.religion;
+    var lv = pickerState.level;
+    var L = LEVELS[lv];
+    if (r === '일반') {
+      var g = GENERAL[lv];
+      return {
+        religionLabel: RELIGIONS['일반'].label,
+        levelBadge: L.badge,
+        title: g.title, level: g.level, size: g.size, acts: g.acts,
+        pdf: g.pdf, cover: g.cover, pages: g.pages,
+        dl: lv === '중등도' ? '해살한장_2027년1월호_무료샘플_5쪽.pdf' : '해살한장_맛보기_일반_' + lv + '_4쪽.pdf',
+        note: '무료 맛보기 ' + g.pages + '쪽 · 회원가입 없음 · 바로 다운로드',
+        coverAlt: '일반 · ' + lv + ' 맞춤 맛보기 표지'
+      };
+    }
+    var R = RELIGIONS[r];
+    var lvLine = lv === '중등도'
+      ? '중등도(3~4등급) — 따라 쓰기와 짝짓기 중심의 차분한 난이도'
+      : (lv === '경증'
+        ? '경증(인지지원~5등급) 희망 — 맛보기는 중등도 기준이며, 정규 호는 문장을 짧게 줄여 제작합니다.'
+        : '중증(1~2등급·치매전담) 희망 — 맛보기는 중등도 기준이며, 정규 호는 초대형 글씨·그림 중심으로 제작합니다.');
+    var szLine = lv === '중등도'
+      ? '본문 17.5pt 말씀·글귀 · 제목 25pt · 따라 쓰기 줄 2줄'
+      : (lv === '경증'
+        ? '맛보기는 17.5pt 그대로 · 정규 호는 14~18pt 어휘 활동 중심'
+        : '정규 호는 20pt 이상 초대형 글씨 · 그림 중심');
+    return {
+      religionLabel: R.label,
+      levelBadge: L.badge,
+      title: r + ' — ' + R.slogan,
+      level: lvLine, size: szLine, acts: R.acts,
+      pdf: R.pdf, cover: R.cover, pages: R.pages,
+      dl: '해살한장_맛보기_' + r + '_중등도_4쪽.pdf',
+      note: R.label + ' 맞춤 맛보기 · ' + R.pages + '쪽 · 중등도 기준 대표 맛보기'
+        + (lv === '중등도' ? '' : ' (선택하신 ' + lv + ' 등급에 맞춘 정규 호는 구독 시 요청 조합 그대로 제작)'),
+      coverAlt: r + ' 맞춤 맛보기 표지'
+    };
+  }
+
+  function setText(id, s) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = s;
+  }
+
+  function syncChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-value]'), function (b) {
+      var group = b.parentNode;
+      var key = group && group.id === 'chips-religion' ? 'religion' : 'level';
+      b.setAttribute('aria-pressed', b.getAttribute('data-value') === pickerState[key] ? 'true' : 'false');
+    });
+  }
+
+  function renderPicker() {
+    var d = comboData();
+    setText('result-religion', d.religionLabel);
+    setText('result-level', d.levelBadge);
+    setText('result-title', d.title);
+    setText('fact-level', d.level);
+    setText('fact-size', d.size);
+    setText('fact-acts', d.acts);
+    setText('result-sample-note', d.note);
+    var img = document.getElementById('result-cover');
+    if (img) { img.src = d.cover; img.alt = d.coverAlt; }
+    var dl = document.getElementById('result-download');
+    if (dl) {
+      dl.setAttribute('href', d.pdf);
+      dl.setAttribute('download', d.dl);
+      dl.textContent = '무료 샘플 PDF 받기 (' + d.pages + '쪽)';
+    }
+  }
+
+  function applySelectionToForm(scroll) {
+    var relSel = document.getElementById('religion');
+    var lvSel = document.getElementById('level');
+    var relVal = pickerState.religion === '일반' ? '일반(무종교)' : pickerState.religion;
+    var lvVal = LEVELS[pickerState.level].form;
+    if (relSel) {
+      relSel.value = relVal;
+      if (relSel.value !== relVal) relSel.selectedIndex = 0;
+      saveField(relSel);
+    }
+    if (lvSel) {
+      lvSel.value = lvVal;
+      if (lvSel.value !== lvVal) lvSel.selectedIndex = 0;
+      saveField(lvSel);
+    }
+    if (receipt && !receipt.hidden) renderReceipt();
+    if (scroll) {
+      var trial = document.getElementById('trial');
+      if (trial) trial.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      var org = document.getElementById('org');
+      if (org && typeof org.focus === 'function') {
+        try { org.focus({ preventScroll: true }); } catch (err) {}
+      }
+    }
+  }
+
+  function bindChips(containerId, key) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    var btns = Array.prototype.slice.call(box.querySelectorAll('.chip'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        pickerState[key] = b.getAttribute('data-value');
+        syncChips();
+        renderPicker();
+      });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        var i = btns.indexOf(b);
+        var next = (e.key === 'ArrowRight' || e.key === 'ArrowDown')
+          ? (i + 1) % btns.length : (i - 1 + btns.length) % btns.length;
+        btns[next].focus();
+        btns[next].click();
+      });
+    });
+  }
+
+  if (document.getElementById('chips-religion')) {
+    bindChips('chips-religion', 'religion');
+    bindChips('chips-level', 'level');
+    syncChips();
+    renderPicker();
+    var resultDl = document.getElementById('result-download');
+    if (resultDl) resultDl.addEventListener('click', function () { applySelectionToForm(false); });
+    var resultApply = document.getElementById('result-apply');
+    if (resultApply) resultApply.addEventListener('click', function () { applySelectionToForm(true); });
+  }
 
   /* ---------- 화살표로 페이지 이동 ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.nav a[href^="#"], .footer-nav a[href^="#"]'), function (a) {
