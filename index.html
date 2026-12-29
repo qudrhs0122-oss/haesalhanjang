@@ -366,9 +366,19 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .field input::placeholder{color:#6E766F;opacity:1}
 .field select{padding-right:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F4D3B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:18px;cursor:pointer}
 .field input:focus,.field select:focus{outline:3px solid rgba(201,138,30,.5);outline-offset:1px;border-color:var(--pine)}
+.field .opt{font-weight:500;color:var(--muted);font-size:.92em}
+.field textarea{display:block;width:100%;min-height:88px;padding:13px 15px;border:1.5px solid #ADA696;border-radius:12px;background:#fff;color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;resize:vertical}
+.field textarea::placeholder{color:#6E766F;opacity:1}
+.field textarea:focus{outline:3px solid rgba(201,138,30,.5);outline-offset:1px;border-color:var(--pine)}
 .was-validated .field input:invalid,.was-validated .field select:invalid{border-color:var(--terra-strong);background-color:#FEF7F3}
 .trial-form>.btn{width:100%}
+.trial-form>.btn[disabled]{opacity:.72;cursor:progress}
 .form-hint{margin-top:10px;text-align:center;font-size:.94rem;color:var(--muted)}
+.form-status{margin-top:14px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);font-size:1rem;font-weight:700;line-height:1.55;text-align:center}
+.form-status[hidden]{display:none}
+.form-status.sending{color:var(--muted)}
+.form-status.ok{border-color:#B7D1BF;background:var(--pine-soft);color:var(--pine)}
+.form-status.err{border-color:#E3BFAD;background:var(--terra-soft);color:var(--terra-strong)}
 
 .receipt{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line-strong)}
 .receipt[hidden]{display:none}
@@ -918,7 +928,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <p class="privacy-note">어르신 개인정보는 수집하지 않습니다. 담당자 연락처는 무료 샘플 안내에만 사용합니다.</p>
       </div>
 
-      <form class="trial-form" id="trial-form" name="haesal-trial" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <form class="trial-form" id="trial-form" name="haesal-trial" method="post" action="https://formsubmit.co/qudrhs0122@gmail.com" novalidate>
         <p hidden aria-hidden="true">
           <label for="bot-field">이 칸은 비워 두세요</label>
           <input id="bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off">
@@ -975,12 +985,17 @@ html.lb-open,html.lb-open body{overflow:hidden}
             <option value="아직 결정 전 · 상담 먼저">아직 결정 전 · 상담 먼저</option>
           </select>
         </div>
+        <div class="field">
+          <label for="message">남기실 말씀 <span class="opt">(선택)</span></label>
+          <textarea id="message" name="message" rows="3" placeholder="궁금하신 점이나 원하시는 점을 적어 주세요"></textarea>
+        </div>
         <button class="btn btn-pine" type="submit">무료 체험 신청하기</button>
-        <p class="form-hint">정적 데모입니다. 신청 내역은 이 브라우저에만 저장되며, 실제 배포 시 문자·이메일 접수로 연결할 수 있습니다.</p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        <p class="form-hint">보내 주신 내용은 해살한장 담당자 메일로 바로 접수됩니다. 어르신 개인정보는 수집하지 않습니다.</p>
 
         <div class="receipt" id="receipt" role="region" aria-labelledby="receipt-title" tabindex="-1" hidden>
           <h3 id="receipt-title">신청 내역이 정리되었습니다</h3>
-          <p class="receipt-note">정적 데모라 자동으로 발송되지는 않습니다. 실제 배포 시 Formspree·구글 폼·이메일로 바로 접수되도록 연결할 수 있습니다. 지금은 아래 <strong>‘신청 내역 한 번에 복사하기’</strong>를 누르거나, 내역을 길게 눌러 복사한 뒤 문자나 이메일로 보내 주세요.</p>
+          <p class="receipt-note" id="receipt-note">접수된 신청 내역입니다. 필요하시면 아래 <strong>‘신청 내역 한 번에 복사하기’</strong>로 내역을 복사해 둘 수 있습니다.</p>
           <label class="receipt-label" for="receipt-text">신청 내역 (길게 눌러 복사할 수도 있어요)</label>
           <textarea class="receipt-text" id="receipt-text" rows="6" readonly aria-label="신청 내역 전체"></textarea>
           <div class="copy-row">
@@ -1238,9 +1253,20 @@ html.lb-open,html.lb-open body{overflow:hidden}
   /* ---------- 기관 무료 체험 신청 폼 ---------- */
   var form = document.getElementById('trial-form');
   var receipt = document.getElementById('receipt');
+  var receiptNote = document.getElementById('receipt-note');
   var copyBtn = document.getElementById('copy-btn');
   var copyStatus = document.getElementById('copy-status');
   var receiptText = document.getElementById('receipt-text');
+  var formStatus = document.getElementById('form-status');
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  var SUBMIT_LABEL = '무료 체험 신청하기';
+  /* FormSubmit AJAX 수신 엔드포인트 — 해살한장 담당자 메일(qudrhs0122@gmail.com)로 전달됩니다.
+     (활성화 후 FormSubmit이 안내하는 랜덤 별칭 토큰으로 교체해 원본 주소 노출을 막습니다.) */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/qudrhs0122@gmail.com';
+  var FORM_URL = 'https://qudrhs0122-oss.github.io/haesalhanjang/#trial';
+  var RECEIPT_NOTE_OK = '접수된 신청 내역입니다. 필요하시면 아래 <strong>‘신청 내역 한 번에 복사하기’</strong>로 내역을 복사해 둘 수 있습니다.';
+  var RECEIPT_NOTE_ERR = '전송되지 않았을 수 있는 신청 내역입니다. 아래 <strong>‘신청 내역 한 번에 복사하기’</strong>를 누르거나 내역을 길게 눌러 복사한 뒤 문자나 이메일로 보내 주세요.';
+  var pending = false;
   var FIELDS = [
     { id: 'org', key: 'haesal_inquiry_org' },
     { id: 'contact-name', key: 'haesal_inquiry_name' },
@@ -1251,6 +1277,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
     { id: 'plan', key: 'haesal_inquiry_plan' }
   ];
   var SUBMITTED_KEY = 'haesal_inquiry_submitted';
+  var MESSAGE_KEY = 'haesal_inquiry_message';
 
   function storeGet(key) {
     try { return window.localStorage.getItem(key); } catch (err) { return null; }
@@ -1266,7 +1293,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
     return FIELDS.every(function (f) { return fieldValue(f.id) !== ''; });
   }
   function buildText() {
-    return [
+    var lines = [
       '[해살한장 기관 무료 체험 신청]',
       '기관명: ' + fieldValue('org'),
       '담당자명: ' + fieldValue('contact-name'),
@@ -1275,7 +1302,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
       '희망 종교 구성: ' + fieldValue('religion'),
       '희망 인지등급 구성: ' + fieldValue('level'),
       '관심 플랜: ' + fieldValue('plan')
-    ].join('\n');
+    ];
+    if (fieldValue('message')) lines.push('남기실 말씀: ' + fieldValue('message'));
+    return lines.join('\n');
   }
   function renderReceipt() {
     if (!receipt) return;
@@ -1284,11 +1313,93 @@ html.lb-open,html.lb-open body{overflow:hidden}
   }
   function saveField(el) {
     if (!el || !el.id) return;
+    if (el.id === 'message') { storeSet(MESSAGE_KEY, el.value); return; }
     var f = null;
     for (var i = 0; i < FIELDS.length; i++) if (FIELDS[i].id === el.id) f = FIELDS[i];
     if (!f) return;
     storeSet(f.key, el.value);
     if (receipt && !receipt.hidden) renderReceipt();
+  }
+
+  function setFormStatus(kind, text) {
+    if (!formStatus) return;
+    if (!text) {
+      formStatus.hidden = true;
+      formStatus.textContent = '';
+      formStatus.className = 'form-status';
+      formStatus.removeAttribute('data-state');
+      return;
+    }
+    formStatus.hidden = false;
+    formStatus.className = 'form-status ' + kind;
+    formStatus.setAttribute('data-state', kind);
+    formStatus.textContent = text;
+  }
+
+  function buildPayload() {
+    return {
+      '기관명': fieldValue('org'),
+      '담당자명': fieldValue('contact-name'),
+      '연락처': fieldValue('contact'),
+      '이용 어르신 인원': fieldValue('size'),
+      '관심 플랜': fieldValue('plan'),
+      '희망 종교 구성': fieldValue('religion'),
+      '희망 인지등급 구성': fieldValue('level'),
+      '남기실 말씀': fieldValue('message'),
+      '_subject': '[해살한장] 무료 체험 신청 접수',
+      '_template': 'table',
+      '_captcha': 'false',
+      '_url': FORM_URL,
+      '_honey': fieldValue('bot-field')
+    };
+  }
+
+  function finishInquiry(ok) {
+    pending = false;
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = SUBMIT_LABEL; }
+    if (ok) {
+      setFormStatus('ok', '접수 완료! 담당자 확인 후 연락드리겠습니다.');
+      if (receiptNote) receiptNote.innerHTML = RECEIPT_NOTE_OK;
+      storeSet(SUBMITTED_KEY, '1');
+    } else {
+      setFormStatus('err', "일시적인 전송 오류입니다. 아래 '신청 내역 복사하기'로 보내실 수도 있습니다.");
+      if (receiptNote) receiptNote.innerHTML = RECEIPT_NOTE_ERR;
+    }
+    renderReceipt();
+    if (receipt && typeof receipt.scrollIntoView === 'function') {
+      receipt.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    if (receipt && typeof receipt.focus === 'function') receipt.focus({ preventScroll: true });
+  }
+
+  function sendInquiry() {
+    if (pending) return;
+    pending = true;
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '보내는 중…'; }
+    setFormStatus('sending', '신청 내용을 보내는 중...');
+    if (typeof window.fetch !== 'function') { finishInquiry(false); return; }
+    var payload = buildPayload();
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = null;
+    if (ctl) timer = setTimeout(function () { try { ctl.abort(); } catch (err) {} }, 30000);
+    window.fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (err) { data = null; }
+        return !!(res.ok && data && String(data.success).toLowerCase() === 'true');
+      });
+    }).then(function (ok) {
+      if (timer) clearTimeout(timer);
+      finishInquiry(ok);
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      finishInquiry(false);
+    });
   }
 
   if (form) {
@@ -1298,6 +1409,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
       var saved = storeGet(f.key);
       if (el && saved !== null && saved !== '') el.value = saved;
     });
+    var msgEl = document.getElementById('message');
+    var savedMsg = storeGet(MESSAGE_KEY);
+    if (msgEl && savedMsg !== null) msgEl.value = savedMsg;
     if (storeGet(SUBMITTED_KEY) === '1' && allFilled()) renderReceipt();
 
     form.addEventListener('input', function (e) { saveField(e.target); });
@@ -1305,6 +1419,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (pending) return;
       form.classList.add('was-validated');
       if (!form.checkValidity()) {
         if (typeof form.reportValidity === 'function') form.reportValidity();
@@ -1313,13 +1428,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
         return;
       }
       FIELDS.forEach(function (f) { saveField(document.getElementById(f.id)); });
-      storeSet(SUBMITTED_KEY, '1');
       if (copyStatus) { copyStatus.textContent = ''; copyStatus.classList.remove('err'); }
-      renderReceipt();
-      if (receipt && typeof receipt.scrollIntoView === 'function') {
-        receipt.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
-      }
-      if (receipt && typeof receipt.focus === 'function') receipt.focus({ preventScroll: true });
+      sendInquiry();
     });
   }
 
