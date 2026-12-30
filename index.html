@@ -928,10 +928,13 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <p class="privacy-note">어르신 개인정보는 수집하지 않습니다. 담당자 연락처는 무료 샘플 안내에만 사용합니다.</p>
       </div>
 
-      <form class="trial-form" id="trial-form" name="haesal-trial" method="post" action="https://formsubmit.co/qudrhs0122@gmail.com" novalidate>
+      <form class="trial-form" id="trial-form" name="haesal-trial" method="post" action="https://formsubmit.co/83f421829e895f3d35dc72f0b0a7ffa6" novalidate>
+        <input type="hidden" name="_subject" value="[해살한장] 무료 체험 신청 접수">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <p hidden aria-hidden="true">
           <label for="bot-field">이 칸은 비워 두세요</label>
-          <input id="bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off">
+          <input id="bot-field" name="_honey" type="text" tabindex="-1" autocomplete="off">
         </p>
         <div class="field">
           <label for="org">기관명<span class="req" aria-hidden="true">*</span></label>
@@ -1260,9 +1263,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
   var formStatus = document.getElementById('form-status');
   var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   var SUBMIT_LABEL = '무료 체험 신청하기';
-  /* FormSubmit AJAX 수신 엔드포인트 — 해살한장 담당자 메일(qudrhs0122@gmail.com)로 전달됩니다.
-     (활성화 후 FormSubmit이 안내하는 랜덤 별칭 토큰으로 교체해 원본 주소 노출을 막습니다.) */
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/qudrhs0122@gmail.com';
+  /* FormSubmit AJAX 수신 엔드포인트 — 해살한장 담당자 메일로 전달됩니다.
+     이메일 주소 대신 FormSubmit이 발급한 랜덤 별칭 토큰을 사용해 원본 주소 노출을 막습니다. */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/83f421829e895f3d35dc72f0b0a7ffa6';
   var FORM_URL = 'https://qudrhs0122-oss.github.io/haesalhanjang/#trial';
   var RECEIPT_NOTE_OK = '접수된 신청 내역입니다. 필요하시면 아래 <strong>‘신청 내역 한 번에 복사하기’</strong>로 내역을 복사해 둘 수 있습니다.';
   var RECEIPT_NOTE_ERR = '전송되지 않았을 수 있는 신청 내역입니다. 아래 <strong>‘신청 내역 한 번에 복사하기’</strong>를 누르거나 내역을 길게 눌러 복사한 뒤 문자나 이메일로 보내 주세요.';
@@ -1381,7 +1384,12 @@ html.lb-open,html.lb-open body{overflow:hidden}
     var payload = buildPayload();
     var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
     var timer = null;
-    if (ctl) timer = setTimeout(function () { try { ctl.abort(); } catch (err) {} }, 30000);
+    var slowTimer = null;
+    /* FormSubmit 서버가 느릴 때가 있어(응답 40~90초) 90초까지 기다린다. 12초가 지나면 안내 문구를 바꾼다. */
+    if (ctl) timer = setTimeout(function () { try { ctl.abort(); } catch (err) {} }, 90000);
+    slowTimer = setTimeout(function () {
+      if (pending) setFormStatus('sending', '전송이 조금 늦어지고 있습니다. 잠시만 더 기다려 주세요...');
+    }, 12000);
     window.fetch(FORM_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1395,9 +1403,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
       });
     }).then(function (ok) {
       if (timer) clearTimeout(timer);
+      if (slowTimer) clearTimeout(slowTimer);
       finishInquiry(ok);
     }).catch(function () {
       if (timer) clearTimeout(timer);
+      if (slowTimer) clearTimeout(slowTimer);
       finishInquiry(false);
     });
   }
