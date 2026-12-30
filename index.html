@@ -401,6 +401,43 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq-a{padding:0 18px 20px;font-size:1rem;line-height:1.78;color:var(--ink)}
 
+/* ---------- 2026 지난 호 아카이브 (#archive) ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:26px}
+.filter-label{margin-right:4px;font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.5;color:var(--muted)}
+.filter-chip{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;font-weight:700;line-height:1.3;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
+.filter-chip:hover{border-color:var(--pine);background:var(--pine-soft)}
+.filter-chip:active{transform:translateY(1px)}
+.filter-chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--cream)}
+.filter-chip[aria-pressed="true"]:hover{background:var(--pine-deep)}
+.filter-count{margin-left:auto;font-size:.95rem;font-weight:600;line-height:1.5;color:var(--muted);white-space:nowrap}
+
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+.issue{display:flex;flex-direction:column;min-width:0}
+.issue[hidden]{display:none}
+.issue-cover{margin:0;border:1px solid rgba(31,77,59,.14);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 12px 26px -17px rgba(29,36,32,.42),0 2px 5px rgba(29,36,32,.10)}
+.issue-cover img{width:100%;height:auto;aspect-ratio:480 / 679;object-fit:cover}
+.issue-vol{margin-top:11px;font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.3;letter-spacing:.01em;color:var(--terra-strong)}
+.issue-theme{margin-top:3px;font-size:1.08rem;font-weight:700;line-height:1.42;letter-spacing:-0.02em;color:var(--ink)}
+.issue-meta{margin-top:3px;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.issue .btn{width:100%;min-height:46px;margin-top:10px;padding:9px 8px;font-size:.93rem;line-height:1.25}
+.archive-note{margin-top:24px;font-size:.95rem;line-height:1.68;color:var(--muted)}
+
+/* ---------- 뉴스룸 (#news) ---------- */
+.news-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.news-card{display:flex;flex-direction:column;min-width:0;padding:20px 18px;border:1px solid var(--line);border-radius:16px;background:var(--cream)}
+.news-card[hidden]{display:none}
+.news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin-bottom:10px}
+.news-badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.86rem;font-weight:700;line-height:1.5;letter-spacing:0}
+.news-badge.policy{background:var(--pine-soft);color:var(--pine)}
+.news-badge.dementia{background:var(--terra-soft);color:var(--terra-strong)}
+.news-badge.tip{background:var(--gold-soft);color:var(--gold-dark)}
+.news-byline{font-size:.88rem;font-weight:600;line-height:1.5;color:var(--muted)}
+.news-card h3{font-size:1.2rem;line-height:1.42;letter-spacing:-0.02em}
+.news-summary{margin-top:8px;margin-bottom:14px;font-size:.98rem;line-height:1.68;color:var(--ink)}
+.news-link{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:auto;padding:0 2px;border-bottom:1.5px solid var(--pine);font-size:.96rem;font-weight:700;line-height:1.4;color:var(--pine);text-decoration:none}
+.news-link:hover{color:var(--pine-deep)}
+.news-empty{grid-column:1/-1;padding:18px 0;font-size:1rem;line-height:1.6;color:var(--muted)}
+
 /* ---------- Footer ---------- */
 .site-footer{background:var(--pine-deep);color:#EDE9DC;padding:44px 0 calc(30px + env(safe-area-inset-bottom))}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
@@ -514,6 +551,22 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .domain{grid-template-columns:220px minmax(0,1.1fr) minmax(0,1fr);gap:28px}
 }
 
+@media (min-width:600px){
+  .archive-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px}
+  .issue-theme{font-size:1.14rem}
+  .issue .btn{font-size:1rem}
+  .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media (min-width:900px){
+  .archive-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
+  .news-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .news-card{padding:24px 22px}
+}
+@media (min-width:900px) and (max-width:1099px){
+  .nav a{padding:8px 9px;font-size:15.5px;letter-spacing:-0.02em}
+  .header-row{gap:10px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important;animation:none !important}
@@ -532,8 +585,10 @@ html.lb-open,html.lb-open body{overflow:hidden}
       <ul>
         <li><a href="#features">특징</a></li>
         <li><a href="#preview">미리보기</a></li>
+        <li><a href="#archive">지난 호</a></li>
         <li><a href="#selector">맞춤 선택</a></li>
         <li><a href="#pricing">요금제</a></li>
+        <li><a href="#news">뉴스룸</a></li>
         <li><a href="#trial">무료 체험</a></li>
       </ul>
     </nav>
@@ -671,6 +726,139 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <a class="btn btn-pine" href="assets/haesal-2027-01-sample.pdf" download="해살한장_2027년1월호_무료샘플_5쪽.pdf">5쪽 무료 샘플 PDF 받기</a>
         <span class="gallery-note">정식 월간호는 28쪽 · 정답지 3쪽·진행 가이드·관찰 체크리스트 포함</span>
       </div>
+    </div>
+  </section>
+
+  <!-- 4-1. 2026년 지난 호 아카이브 (1~12월호) -->
+  <section class="section archive" id="archive" aria-labelledby="archive-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">지난 호 · 2026년 1~12월호</p>
+        <h2 id="archive-title">「해살한장」 2026 아카이브,<br>열두 달을 한자리에서.</h2>
+        <p class="section-lead">2026년 1월호부터 12월호까지, 계절과 명절을 담은 4쪽 큰 글씨 활동지를 <strong>VOL. 2026-01 ~ VOL. 2026-12</strong>로 모았습니다. 호별 PDF는 이달의 이야기와 어르신 맞춤 인지활동을 담은 A4 4쪽이며, 표지 아래 버튼으로 바로 내려받으실 수 있습니다. (정답지·진행 가이드가 든 28쪽 정식 월간호 2027년 1월호와는 별도의 지난 호 자료입니다.)</p>
+      </header>
+
+      <div class="filter-bar" id="archive-filters" role="group" aria-label="계절별로 보기">
+        <span class="filter-label">계절</span>
+        <button class="filter-chip" type="button" data-season="all" aria-pressed="true">전체</button>
+        <button class="filter-chip" type="button" data-season="spring" aria-pressed="false">봄 (3~5월)</button>
+        <button class="filter-chip" type="button" data-season="summer" aria-pressed="false">여름 (6~8월)</button>
+        <button class="filter-chip" type="button" data-season="autumn" aria-pressed="false">가을 (9~11월)</button>
+        <button class="filter-chip" type="button" data-season="winter" aria-pressed="false">겨울 (12·1·2월)</button>
+        <span class="filter-count" id="archive-count" role="status" aria-live="polite">12권 모두 보기</span>
+      </div>
+
+      <div class="archive-grid" id="archive-grid">
+        <article class="issue" data-season="winter">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-01.jpg" width="480" height="679" alt="해살한장 2026년 1월월호 표지 — 새해와 떡국" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-01</p>
+          <h3 class="issue-theme">새해와 떡국</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 1월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-01.pdf" download="해살한장_2026년01월호_새해와_떡국_4쪽.pdf" aria-label="2026년 1월월호 새해와 떡국 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="winter">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-02.jpg" width="480" height="679" alt="해살한장 2026년 2월월호 표지 — 입춘과 정월대보름" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-02</p>
+          <h3 class="issue-theme">입춘과 정월대보름</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 2월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-02.pdf" download="해살한장_2026년02월호_입춘과_정월대보름_4쪽.pdf" aria-label="2026년 2월월호 입춘과 정월대보름 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="spring">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-03.jpg" width="480" height="679" alt="해살한장 2026년 3월월호 표지 — 봄바람과 새싹" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-03</p>
+          <h3 class="issue-theme">봄바람과 새싹</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 3월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-03.pdf" download="해살한장_2026년03월호_봄바람과_새싹_4쪽.pdf" aria-label="2026년 3월월호 봄바람과 새싹 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="spring">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-04.jpg" width="480" height="679" alt="해살한장 2026년 4월월호 표지 — 벚꽃과 식목일" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-04</p>
+          <h3 class="issue-theme">벚꽃과 식목일</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 4월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-04.pdf" download="해살한장_2026년04월호_벚꽃과_식목일_4쪽.pdf" aria-label="2026년 4월월호 벚꽃과 식목일 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="spring">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-05.jpg" width="480" height="679" alt="해살한장 2026년 5월월호 표지 — 감사와 어버이날" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-05</p>
+          <h3 class="issue-theme">감사와 어버이날</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 5월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-05.pdf" download="해살한장_2026년05월호_감사와_어버이날_4쪽.pdf" aria-label="2026년 5월월호 감사와 어버이날 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="summer">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-06.jpg" width="480" height="679" alt="해살한장 2026년 6월월호 표지 — 초여름과 수박" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-06</p>
+          <h3 class="issue-theme">초여름과 수박</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 6월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-06.pdf" download="해살한장_2026년06월호_초여름과_수박_4쪽.pdf" aria-label="2026년 6월월호 초여름과 수박 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="summer">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-07.jpg" width="480" height="679" alt="해살한장 2026년 7월월호 표지 — 장마와 삼복더위" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-07</p>
+          <h3 class="issue-theme">장마와 삼복더위</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 7월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-07.pdf" download="해살한장_2026년07월호_장마와_삼복더위_4쪽.pdf" aria-label="2026년 7월월호 장마와 삼복더위 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="summer">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-08.jpg" width="480" height="679" alt="해살한장 2026년 8월월호 표지 — 한여름과 광복의 기억" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-08</p>
+          <h3 class="issue-theme">한여름과 광복의 기억</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 8월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-08.pdf" download="해살한장_2026년08월호_한여름과_광복의_기억_4쪽.pdf" aria-label="2026년 8월월호 한여름과 광복의 기억 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="autumn">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-09.jpg" width="480" height="679" alt="해살한장 2026년 9월월호 표지 — 한가위와 송편" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-09</p>
+          <h3 class="issue-theme">한가위와 송편</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 9월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-09.pdf" download="해살한장_2026년09월호_한가위와_송편_4쪽.pdf" aria-label="2026년 9월월호 한가위와 송편 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="autumn">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-10.jpg" width="480" height="679" alt="해살한장 2026년 10월월호 표지 — 단풍과 가을 소풍" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-10</p>
+          <h3 class="issue-theme">단풍과 가을 소풍</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 10월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-10.pdf" download="해살한장_2026년10월호_단풍과_가을_소풍_4쪽.pdf" aria-label="2026년 10월월호 단풍과 가을 소풍 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="autumn">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-11.jpg" width="480" height="679" alt="해살한장 2026년 11월월호 표지 — 입동과 김장" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-11</p>
+          <h3 class="issue-theme">입동과 김장</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 11월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-11.pdf" download="해살한장_2026년11월호_입동과_김장_4쪽.pdf" aria-label="2026년 11월월호 입동과 김장 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+        <article class="issue" data-season="winter">
+          <figure class="issue-cover">
+            <img src="assets/img/archive-2026/2026-12.jpg" width="480" height="679" alt="해살한장 2026년 12월월호 표지 — 동지와 한 해 마무리" loading="lazy">
+          </figure>
+          <p class="issue-vol">VOL. 2026-12</p>
+          <h3 class="issue-theme">동지와 한 해 마무리</h3>
+          <p class="issue-meta">4쪽 · A4 · 2026년 12월</p>
+          <a class="btn btn-pine btn-sm" href="assets/archive-2026/haesal-mag-2026-12.pdf" download="해살한장_2026년12월호_동지와_한_해_마무리_4쪽.pdf" aria-label="2026년 12월월호 동지와 한 해 마무리 — 4쪽 PDF 바로 받기">4쪽 PDF 바로 받기</a>
+        </article>
+      </div>
+      <p class="archive-note">※ 지난 호는 2026년에 만든 4쪽 A4 활동지입니다. 2027년 1월호 정식 월간호(28쪽)는 위 <a href="#preview">미리보기</a>와 아래 <a href="#selector">맞춤 선택</a>에서 보실 수 있습니다.</p>
     </div>
   </section>
 
@@ -1010,6 +1198,29 @@ html.lb-open,html.lb-open body{overflow:hidden}
     </div>
   </section>
 
+  <!-- 7-2. 시니어 복지 · 인지건강 뉴스룸 -->
+  <section class="section section-paper" id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">2026년 시니어 복지 소식</p>
+        <h2 id="news-title">시니어 복지 · 인지건강 뉴스룸</h2>
+        <p class="section-lead">2026년 보건복지부·정책브리핑·질병관리청·지역 복지관 등 공개 채널에 올라온 장기요양·치매·인지활동 소식을 12건 골라 요약했습니다. 카드의 ‘원문 보기’로 원래 공지와 기사를 확인하실 수 있습니다.</p>
+      </header>
+
+      <div class="filter-bar" id="news-filters" role="group" aria-label="뉴스 분야로 보기">
+        <span class="filter-label">분야</span>
+        <button class="filter-chip" type="button" data-category="전체" aria-pressed="true">전체</button>
+        <button class="filter-chip" type="button" data-category="장기요양·정책" aria-pressed="false">장기요양·정책</button>
+        <button class="filter-chip" type="button" data-category="치매·인지건강" aria-pressed="false">치매·인지건강</button>
+        <button class="filter-chip" type="button" data-category="프로그램 팁" aria-pressed="false">프로그램 팁</button>
+        <span class="filter-count" id="news-count" role="status" aria-live="polite">12건</span>
+      </div>
+
+      <div class="news-grid" id="news-grid"></div>
+      <noscript><p class="archive-note">뉴스 목록을 보시려면 브라우저에서 자바스크립트를 허용해 주세요.</p></noscript>
+    </div>
+  </section>
+
   <!-- 8. FAQ -->
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap wrap-narrow">
@@ -1063,9 +1274,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <ul>
           <li><a href="#features">특징</a></li>
           <li><a href="#preview">미리보기</a></li>
+          <li><a href="#archive">지난 호</a></li>
           <li><a href="#selector">맞춤 선택</a></li>
           <li><a href="#inside">구성</a></li>
           <li><a href="#pricing">요금제</a></li>
+          <li><a href="#news">뉴스룸</a></li>
           <li><a href="#trial">무료 체험</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
         </ul>
@@ -1709,6 +1922,224 @@ html.lb-open,html.lb-open body{overflow:hidden}
     if (resultDl) resultDl.addEventListener('click', function () { applySelectionToForm(false); });
     var resultApply = document.getElementById('result-apply');
     if (resultApply) resultApply.addEventListener('click', function () { applySelectionToForm(true); });
+  }
+
+  /* ---------- 2026 아카이브 계절 필터 ---------- */
+  var archiveFilters = document.getElementById('archive-filters');
+  if (archiveFilters) {
+    var issueEls = Array.prototype.slice.call(document.querySelectorAll('#archive-grid .issue'));
+    var archiveCount = document.getElementById('archive-count');
+    var archiveChips = Array.prototype.slice.call(archiveFilters.querySelectorAll('.filter-chip'));
+    var applyArchive = function (season) {
+      var shown = 0;
+      issueEls.forEach(function (el) {
+        var on = season === 'all' || el.getAttribute('data-season') === season;
+        el.hidden = !on;
+        if (on) shown++;
+      });
+      archiveChips.forEach(function (c) {
+        c.setAttribute('aria-pressed', c.getAttribute('data-season') === season ? 'true' : 'false');
+      });
+      if (archiveCount) archiveCount.textContent = season === 'all' ? issueEls.length + '권 모두 보기' : shown + '권 보기';
+    };
+    archiveChips.forEach(function (c) {
+      c.addEventListener('click', function () { applyArchive(c.getAttribute('data-season')); });
+    });
+  }
+
+  /* ---------- 시니어 복지 · 인지건강 뉴스룸 ----------
+     data/news-2026.json 을 fetch 로 읽어 다시 그리고, 오프라인·미니앱에서는 아래 인라인 12건으로 바로 보여 줍니다. */
+  var NEWS_FALLBACK = [
+  {
+    "id": "news-2026-001",
+    "date": "2026-12-03",
+    "category": "장기요양·정책",
+    "source": "연합뉴스",
+    "title": "내년 노인 일자리 '역대 최대' 130만개…예산 4천여억원↑",
+    "summary": "보건복지부가 2027년 노인 일자리를 올해보다 14만8천 개 늘린 130만 개로 확대한다고 발표했다. 공공형 102만4천 개, 민간형 27만6천 개로 관련 예산도 4천3백억 원 이상 늘어난다. 경험과 전문성을 살리는 '역량 활용형' 일자리가 가장 많이 증가한다.",
+    "url": "https://www.yna.co.kr/view/AKR20261203151200530"
+  },
+  {
+    "id": "news-2026-002",
+    "date": "2026-11-02",
+    "category": "장기요양·정책",
+    "source": "정책브리핑(보건복지부)",
+    "title": "내년 장기요양 재가서비스 확대…1등급 방문요양 월 최대 48회",
+    "summary": "보건복지부가 2027년 장기요양 제도 개선안을 의결했다. 1·2등급 어르신의 재가급여 월 한도액이 크게 올라 3시간 방문요양은 1등급 월 48회, 2등급 월 45회까지 이용할 수 있다. 통합재가기관은 700곳, 재택의료센터는 500곳으로 늘고 장기요양보험료율은 0.9994%로 인상된다.",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148974757"
+  },
+  {
+    "id": "news-2026-003",
+    "date": "2026-09-08",
+    "category": "치매·인지건강",
+    "source": "정책브리핑(K-공감)",
+    "title": "치매 있어도 일상 누릴 수 있게! 예방·돌봄·재산관리 촘촘하게 돌본다",
+    "summary": "제5차 치매관리종합계획(2026~2030)에 따른 후속 조치가 이어지고 있다. 치매안심센터 인지강화교실을 주 1회에서 주 3회로 늘리고 경도인지장애 단계부터 집중 관리한다. 치매안심재산관리서비스와 공공후견 등 일상과 권익을 지키는 지원도 확대된다.",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148971242"
+  },
+  {
+    "id": "news-2026-004",
+    "date": "2026-06-23",
+    "category": "프로그램 팁",
+    "source": "속초시노인복지관",
+    "title": "2026년 통합 인지활동 프로그램 '기억 쏙쏙' 참여자 모집",
+    "summary": "보건복지부와 한국노인종합복지관협회가 전국 확산사업으로 운영하는 통합 인지활동 프로그램이다. 인지·정서·신체·사회·영양 다섯 영역을 함께 다루며 7월부터 10월까지 12회기로 진행된다. 인지기능 저하 예방에 관심 있는 어르신 15명을 모집했다.",
+    "url": "https://www.xn--zb0bt8fd6lmse4xblwm39d4pi.com/notice/1154"
+  },
+  {
+    "id": "news-2026-005",
+    "date": "2026-04-27",
+    "category": "프로그램 팁",
+    "source": "질병관리청 국가건강정보포털",
+    "title": "치매환자의 가족을 위한 정보",
+    "summary": "치매 환자를 돌볼 때는 잘못을 지적하거나 억지로 훈련시키기보다 따뜻하고 편안하게 대하는 것이 가장 중요하다고 안내한다. 보호자 혼자 모든 것을 감당하지 말고 가족과 역할을 나누며 주간보호·방문요양 등 국가 돌봄 서비스를 활용하라고 권한다. 같은 질문이 반복될 때는 큰 글씨로 적어 붙여 두는 방법도 소개했다.",
+    "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6858"
+  },
+  {
+    "id": "news-2026-006",
+    "date": "2026-04-08",
+    "category": "프로그램 팁",
+    "source": "동구노인종합복지관",
+    "title": "2026년 상반기 햇살교실(치매상담교실) - 음악치료",
+    "summary": "치매예방교실에서 옛 노래와 전통 놀이를 활용한 회상요법 음악치료를 진행한 사례다. 어르신들이 익숙한 가락으로 추억을 떠올리고, 제기·깃발 등을 활용해 박자에 맞춘 신체활동도 함께 했다. 지역 복지관에서 참고할 만한 인지활동 운영 사례다.",
+    "url": "https://www.noin.or.kr/news/2689?page=4"
+  },
+  {
+    "id": "news-2026-007",
+    "date": "2026-03-26",
+    "category": "장기요양·정책",
+    "source": "정책브리핑(보건복지부)",
+    "title": "27일부터 '통합돌봄' 전국 시행…집에서 받는 의료·돌봄 본격화",
+    "summary": "3월 27일부터 전국 229개 시군구에서 지역사회 통합돌봄이 시행된다. 돌봄이 필요한 65세 이상 어르신 등이 읍면동 행정복지센터나 국민건강보험공단 지사에 신청하면 의료·요양·돌봄 서비스를 통합해 연계받는다. 시범사업 참여자는 요양병원 입원율과 요양시설 입소율이 더 낮았다.",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148961536"
+  },
+  {
+    "id": "news-2026-008",
+    "date": "2026-02-13",
+    "category": "치매·인지건강",
+    "source": "보건복지부",
+    "title": "2026년 치매정책 사업안내",
+    "summary": "보건복지부가 2026년 치매정책 사업의 운영 기준과 지침을 담은 사업안내를 공개했다. 치매안심센터와 치매상담콜센터, 치매환자 가족 지원, 공공후견 등 국가 치매 관리 사업의 내용을 확인할 수 있다. 기관 종사자와 가족이 참고하는 공식 지침 자료다.",
+    "url": "https://www.mohw.go.kr/board.es?act=view&bid=0026&list_no=1489123&mid=a10409020000"
+  },
+  {
+    "id": "news-2026-009",
+    "date": "2026-02-12",
+    "category": "치매·인지건강",
+    "source": "정책브리핑(보건복지부)",
+    "title": "\"치매가 있어도 일상을 누릴 권리가 보장되는 사회\"를 위해 국가가 동행하겠습니다",
+    "summary": "보건복지부가 국가치매관리위원회 심의를 거쳐 제5차 치매관리종합계획(2026~2030)을 확정했다. 치매 예방부터 치료·돌봄·권리 보장까지 5대 추진전략과 73개 세부 과제를 담았다. 경도인지장애 단계부터 집중 관리하고 지역사회에서 안심하고 살 수 있도록 지원을 강화한다.",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156744563"
+  },
+  {
+    "id": "news-2026-010",
+    "date": "2026-02-12",
+    "category": "치매·인지건강",
+    "source": "연합뉴스TV",
+    "title": "치매 조기 발견·예방 강화…치매 안심 병원 확대",
+    "summary": "제5차 치매관리종합계획에 따라 정부가 치매 조기 발견과 치료 지원을 강화한다. 한국형 자체 진단 도구를 개발하고 치매안심센터 인지강화교실을 주 3회로 확충하며 치매관리주치의와 치매안심병원도 늘린다. 치매안심재산관리지원서비스와 공공후견 등 권익 보호 기반도 강화한다.",
+    "url": "https://www.yonhapnewstv.co.kr/news/AKR20260212152237KLK"
+  },
+  {
+    "id": "news-2026-011",
+    "date": "2026-02-01",
+    "category": "장기요양·정책",
+    "source": "연합뉴스",
+    "title": "올해 노인 일자리, 작년보다 5% 늘어난 115만2천개로 역대 최대",
+    "summary": "보건복지부가 2026년 노인 일자리를 역대 최대인 115만2천 개 공급한다. 공익 활동의 월평균 급여는 29만 원, 역량 활용은 76만1천 원 수준이다. 통합돌봄 도우미 같은 새 일자리가 생겼고, 신청은 시니어클럽·노인복지관이나 '노인일자리 여기'에서 할 수 있다.",
+    "url": "https://www.yna.co.kr/view/AKR20260130150300530"
+  },
+  {
+    "id": "news-2026-012",
+    "date": "2026-01-27",
+    "category": "장기요양·정책",
+    "source": "우리일보",
+    "title": "기초연금, 1월부터 월 최대 34만 9,700원으로 인상",
+    "summary": "2026년 1월부터 기초연금 기준연금액이 월 최대 34만9천700원으로 올랐다. 단독가구는 월 소득인정액 247만 원, 부부가구는 395만2천 원 이하면 받을 수 있다. 기초연금은 신청해야 지급되며, 국민연금공단 지사나 행정복지센터에서 접수한다.",
+    "url": "https://www.wooriilbo.com/news/article.html?no=98674"
+  }
+];
+  var NEWS_CATEGORY_CLASS = { '장기요양·정책': 'policy', '치매·인지건강': 'dementia', '프로그램 팁': 'tip' };
+  var newsGrid = document.getElementById('news-grid');
+  if (newsGrid) {
+    var newsFilters = document.getElementById('news-filters');
+    var newsCount = document.getElementById('news-count');
+    var newsChips = newsFilters ? Array.prototype.slice.call(newsFilters.querySelectorAll('.filter-chip')) : [];
+    var newsState = { category: '전체', items: [] };
+
+    var renderNews = function () {
+      while (newsGrid.firstChild) newsGrid.removeChild(newsGrid.firstChild);
+      var items = newsState.items.slice().sort(function (a, b) {
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
+      var shown = 0;
+      items.forEach(function (it) {
+        if (newsState.category !== '전체' && it.category !== newsState.category) return;
+        shown++;
+        var card = document.createElement('article');
+        card.className = 'news-card';
+        card.setAttribute('data-category', it.category || '');
+        var meta = document.createElement('div');
+        meta.className = 'news-meta';
+        var badge = document.createElement('span');
+        badge.className = 'news-badge ' + (NEWS_CATEGORY_CLASS[it.category] || 'policy');
+        badge.textContent = it.category || '';
+        meta.appendChild(badge);
+        var byline = document.createElement('span');
+        byline.className = 'news-byline';
+        byline.textContent = String(it.date || '').replace(/-/g, '.') + (it.source ? ' · ' + it.source : '');
+        meta.appendChild(byline);
+        card.appendChild(meta);
+        var title = document.createElement('h3');
+        title.textContent = it.title || '';
+        card.appendChild(title);
+        var summary = document.createElement('p');
+        summary.className = 'news-summary';
+        summary.textContent = it.summary || '';
+        card.appendChild(summary);
+        var link = document.createElement('a');
+        link.className = 'news-link';
+        link.href = it.url || '#';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = '원문 보기 ↗';
+        if (it.title) link.setAttribute('aria-label', it.title + ' — 원문 보기 (새 창)');
+        card.appendChild(link);
+        newsGrid.appendChild(card);
+      });
+      if (!shown) {
+        var empty = document.createElement('p');
+        empty.className = 'news-empty';
+        empty.textContent = '이 분야의 뉴스가 아직 없습니다. 다른 분야를 골라 보세요.';
+        newsGrid.appendChild(empty);
+      }
+      newsChips.forEach(function (c) {
+        c.setAttribute('aria-pressed', c.getAttribute('data-category') === newsState.category ? 'true' : 'false');
+      });
+      if (newsCount) newsCount.textContent = shown + '건';
+    };
+
+    newsChips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        newsState.category = c.getAttribute('data-category');
+        renderNews();
+      });
+    });
+
+    newsState.items = NEWS_FALLBACK;
+    renderNews();
+
+    if (typeof window.fetch === 'function' && location.protocol !== 'file:') {
+      window.fetch('data/news-2026.json', { cache: 'no-cache' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('news fetch ' + res.status);
+          return res.json();
+        })
+        .then(function (list) {
+          if (Array.isArray(list) && list.length) { newsState.items = list; renderNews(); }
+        })
+        .catch(function () { /* 인라인 12건 폴백 유지 */ });
+    }
   }
 
   /* ---------- 화살표로 페이지 이동 ---------- */
